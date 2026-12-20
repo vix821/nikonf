@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NikonF · 尼康 F 卡口镜头与机身资料库</title>
+<style>
+:root{
+  --bg:#f4f5f7; --card:#ffffff; --ink:#1a1d21; --sub:#6b7280; --line:#e5e7eb;
+  --yellow:#ffd81e; --black:#1a1d21; --accent:#e3b900; --blue:#2563eb;
+  --good:#0a8f5b; --bad:#c0392b; --radius:12px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+a{color:var(--blue);text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font-family:inherit;font-size:14px}
+
+/* ===== 顶栏 ===== */
+header{background:var(--black);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.hd-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:0 20px;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;white-space:nowrap}
+.logo .badge{background:var(--yellow);color:var(--black);padding:2px 8px;border-radius:4px;font-size:12px;font-weight:800;letter-spacing:.5px}
+nav{display:flex;gap:4px;margin-left:8px}
+nav button{padding:8px 16px;border-radius:8px;color:#cbd5e1;font-size:15px;font-weight:600;transition:.15s}
+nav button:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav button.on{color:var(--black);background:var(--yellow)}
+.hd-count{margin-left:auto;color:#94a3b8;font-size:12.5px}
+
+/* ===== 工具栏 ===== */
+.toolbar{max-width:1280px;margin:0 auto;padding:16px 20px 0}
+.search-row{display:flex;gap:10px;flex-wrap:wrap}
+.search-box{flex:1 1 260px;display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 12px;box-shadow:var(--shadow)}
+.search-box svg{flex:none;opacity:.5}
+.search-box input{flex:1;border:none;outline:none;padding:10px 8px;background:none}
+.toolbar select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);cursor:pointer;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--sub);transition:.15s;box-shadow:var(--shadow)}
+.chip:hover{color:var(--ink);border-color:#c9ced6}
+.chip.on{background:var(--black);color:var(--yellow);border-color:var(--black);font-weight:600}
+
+/* ===== 分类分区 ===== */
+main{max-width:1280px;margin:0 auto;padding:8px 20px 140px}
+.section{margin-top:22px}
+.section h2{font-size:17px;display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.section h2 .num{font-size:12.5px;color:var(--sub);font-weight:400}
+.section h2::after{content:"";flex:1;border-top:1px dashed var(--line);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:12px}
+
+/* ===== 卡片 ===== */
+.card{background:var(--card);border-radius:var(--radius);padding:14px 15px;box-shadow:var(--shadow);border:1px solid transparent;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:6px;position:relative}
+.card:hover{border-color:#f0c400;transform:translateY(-2px)}
+.card .brand{font-size:11.5px;color:var(--sub);letter-spacing:.5px}
+.card h3{font-size:14.5px;line-height:1.35;font-weight:600;min-height:39px}
+.card .key{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.tag{font-size:11.5px;background:#f1f2f4;border-radius:5px;padding:2px 7px;color:#374151}
+.tag.hl{background:#fdf6d8;color:#8a6d00;font-weight:600}
+.card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid #f0f1f3}
+.stars{color:#f5a623;font-size:13px;letter-spacing:1px}
+.price{color:var(--bad);font-weight:700;font-size:13.5px}
+.price b{font-size:15px}
+.addbtn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:8px;background:#f1f2f4;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--sub);transition:.15s;z-index:2}
+.addbtn:hover{background:var(--yellow);color:var(--black)}
+.addbtn.in{background:var(--black);color:var(--yellow)}
+.empty{padding:60px 0;text-align:center;color:var(--sub)}
+
+/* ===== 弹窗 ===== */
+.modal-bg{position:fixed;inset:0;background:rgba(10,12,16,.55);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border-radius:16px;max-width:880px;width:100%;padding:26px 28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal .close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:#f1f2f4;font-size:16px}
+.modal .close:hover{background:#fee2e2;color:var(--bad)}
+.m-head .brand{font-size:12.5px;color:var(--sub);letter-spacing:1px}
+.m-head h2{font-size:21px;margin:2px 0 10px;line-height:1.3;padding-right:30px}
+.m-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.m-desc{background:#f8f9fb;border-left:3px solid var(--yellow);padding:10px 14px;border-radius:0 8px 8px 0;color:#374151;margin-bottom:16px}
+.m-cols{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+@media(max-width:760px){.m-cols{grid-template-columns:1fr}}
+.spec-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.spec-table td{padding:7px 4px;border-bottom:1px solid #f0f1f3;vertical-align:top}
+.spec-table td:first-child{color:var(--sub);width:96px;white-space:nowrap}
+.score-panel h4{font-size:14px;margin-bottom:10px}
+.score-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}
+.score-row .lb{width:62px;color:var(--sub);flex:none}
+.score-row .bar{flex:1;height:8px;background:#eef0f3;border-radius:99px;overflow:hidden}
+.score-row .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd81e,#f0a500);border-radius:99px}
+.score-row .v{width:34px;text-align:right;font-weight:700;font-size:13px}
+.overall{display:flex;align-items:center;gap:14px;background:var(--black);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.overall .big{font-size:34px;font-weight:800;color:var(--yellow)}
+.overall .txt{font-size:12.5px;color:#cbd5e1}
+.m-foot{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.m-foot button{padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px}
+.btn-main{background:var(--black);color:var(--yellow)}
+.btn-ghost{background:#f1f2f4;color:var(--ink)}
+.btn-main:hover{opacity:.9}
+.btn-ghost:hover{background:#e5e7eb}
+
+/* ===== 对比托盘 ===== */
+.tray{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:60;background:var(--black);color:#fff;border-radius:14px;padding:10px 14px;display:none;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:96vw}
+.tray.show{display:flex}
+.tray .slot{width:46px;height:46px;border-radius:9px;border:1.5px dashed #475569;display:flex;align-items:center;justify-content:center;font-size:12px;color:#94a3b8;flex:none}
+.tray .slot.full{border-style:solid;border-color:var(--yellow);background:#24292f;overflow:hidden;padding:3px;font-size:9px;text-align:center;line-height:1.15;cursor:pointer}
+.tray .slot.full:hover{border-color:#ff5c5c}
+.tray .info{font-size:11.5px;color:#cbd5e1;margin-right:4px}
+.tray .info b{color:var(--yellow)}
+.tray .go{padding:9px 16px;border-radius:9px;background:var(--yellow);color:var(--black);font-weight:800;font-size:13.5px;flex:none}
+.tray .clear{color:#94a3b8;font-size:12px;padding:6px}
+.tray .clear:hover{color:#ff8f8f}
+
+/* ===== 对比表格 ===== */
+.cmp-wrap{overflow-x:auto;margin-top:4px}
+.cmp-table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+.cmp-table th,.cmp-table td{border:1px solid var(--line);padding:9px 12px;text-align:center;vertical-align:top}
+.cmp-table th{background:var(--black);color:#fff;position:sticky;top:0;font-size:13.5px}
+.cmp-table th .sub{display:block;font-size:11px;color:#94a3b8;font-weight:400;margin-top:2px}
+.cmp-table th .x{float:right;cursor:pointer;color:#94a3b8;font-size:15px;line-height:1}
+.cmp-table th .x:hover{color:#ff8f8f}
+.cmp-table td.row-label{background:#f8f9fb;color:var(--sub);text-align:right;white-space:nowrap;font-size:12.5px}
+.cmp-table td.best{background:#fffbea;font-weight:700;box-shadow:inset 0 0 0 1.5px #f0c400;color:#6d5600}
+.cmp-table td.best::after{content:" ★";color:#f0a500;font-size:11px}
+.section-label td{background:var(--black);color:var(--yellow);font-weight:700;text-align:left;font-size:12.5px;letter-spacing:1px}
+.cmp-note{color:var(--sub);font-size:12px;margin-top:10px}
+
+/* ===== 页脚 ===== */
+footer{max-width:1280px;margin:40px auto 30px;padding:0 20px;color:var(--sub);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+footer p{margin:2px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd-in">
+    <div class="logo"><span class="badge">NikonF</span> 镜头 · 机身资料库</div>
+    <nav>
+      <button data-tab="lens" class="on">镜头库</button>
+      <button data-tab="camera">相机库</button>
+    </nav>
+    <div class="hd-count" id="hdCount"></div>
+  </div>
+</header>
+
+<div class="toolbar" id="toolbar">
+  <div class="search-row">
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="q" type="text" placeholder="搜索型号，如 50 1.8 / 70-200 / D850 …">
+    </div>
+    <select id="brand"></select>
+    <select id="format"></select>
+    <select id="sort"></select>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<main id="main"></main>
+
+<footer>
+  <p>本库收录尼康 F 卡口（1959–至今）原厂及主要第三方镜头与机身。参考价为国内二手市场大致行情（¥），仅供选购参考。</p>
+  <p>评分为综合口碑的编辑评分（0–10），非实验室测试结论；参数以各型号官方规格为准，个别早期型号数据为近似值。</p>
+</footer>
+
+<!-- 详情弹窗 -->
+<div class="modal-bg" id="detailBg">
+  <div class="modal" id="detailBox"></div>
+</div>
+
+<!-- 对比托盘 -->
+<div class="tray" id="tray">
+  <div class="info" id="trayInfo"></div>
+  <div id="traySlots" style="display:flex;gap:8px"></div>
+  <button class="go" id="cmpGo">开始对比</button>
+  <button class="clear" id="cmpClear">清空</button>
+</div>
+
+<!-- 对比弹窗 -->
+<div class="modal-bg" id="cmpBg">
+  <div class="modal" id="cmpBox"></div>
+</div>
+
+<script>
+/* 数据构建辅助函数 */
+window.LENSES=window.LENSES||[]; window.CAMERAS=window.CAMERAS||[];
+function L(id,name,b,t,g,fl,ap,el,bl,mfd,mag,f,w,af,fm,y,p,r,d){LENSES.push({id:id,name:name,b:b,t:t,g:g,fl:fl,ap:ap,el:el,bl:bl,mfd:mfd,mag:mag,f:f,w:w,af:af,fm:fm,y:y,p:p,r:r,d:d});}
+function C(id,name,cls,fm,px,sns,iso,sh,fps,afp,v,sc,wt,card,y,p,r,d){CAMERAS.push({id:id,name:name,cls:cls,fm:fm,px:px,sns:sns,iso:iso,sh:sh,fps:fps,afp:afp,v:v,sc:sc,wt:wt,card:card,y:y,p:p,r:r,d:d});}
+</script>
+<script src="js/lenses1.js"></script>
+<script src="js/lenses2.js"></script>
+<script src="js/lenses3.js"></script>
+<script src="js/lenses4.js"></script>
+<script src="js/lenses5.js"></script>
+<script src="js/cameras1.js"></script>
+<script src="js/cameras2.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
